@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-urban-navy: #00102e;
+  --color-urban-slate: #233452;
+  --color-urban-olive: #415c07;
+  --color-urban-olive-dark: #2c4402;
+  --color-urban-yellow: #eac308;
+  --color-urban-bg: #f4f5f7;
+  --color-urban-muted: #6d7685;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.image {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  will-change: clip-path;
+}
+
+.split * {
+  will-change: transform;
+}
+
+.clip-text {
+  overflow: hidden;
+}
+
+/* From Uiverse.io by mrhyddenn */
+.uiverse-btn {
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  color: #0f1923;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  padding: 8px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.uiverse-btn::before,
+.uiverse-btn::after {
+  content: '';
+  display: block;
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: calc(50% - 5px);
+  border: 1px solid #7d8082;
+  transition: all 0.15s ease;
+}
+
+.uiverse-btn::before {
+  top: 0;
+  border-bottom-width: 0;
+}
+
+.uiverse-btn::after {
+  bottom: 0;
+  border-top-width: 0;
+}
+
+.uiverse-btn:active,
+.uiverse-btn:focus {
+  outline: none;
+}
+
+.uiverse-btn:active::before,
+.uiverse-btn:active::after {
+  right: 3px;
+  left: 3px;
+}
+
+.uiverse-btn:active::before {
+  top: 3px;
+}
+
+.uiverse-btn:active::after {
+  bottom: 3px;
+}
+
+.uiverse-btn-lg {
+  position: relative;
+  display: block;
+  padding: 10px 20px;
+  color: #fff;
+  background-color: #0f1923;
+  overflow: hidden;
+  box-shadow: inset 0px 0px 0px 1px transparent;
+}
+
+.uiverse-btn-lg::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background-color: #0f1923;
+}
+
+.uiverse-btn-lg::after {
+  content: '';
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background-color: #0f1923;
+  transition: all 0.2s ease;
+}
+
+.uiverse-btn-sl {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: -8px;
+  width: 0;
+  background-color: #ff4655;
+  transform: skew(-15deg);
+  transition: all 0.2s ease;
+}
+
+.uiverse-btn-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.uiverse-btn:hover {
+  color: #0f1923;
+}
+
+.uiverse-btn:hover .uiverse-btn-sl {
+  width: calc(100% + 15px);
+}
+
+.uiverse-btn:hover .uiverse-btn-lg::after {
+  background-color: #fff;
+}
+
+/* From Uiverse.io by doniaskima — adapted to Padma Olive/Yellow/Navy palette for call buttons */
+.btn-17,
+.btn-17 *,
+.btn-17 :after,
+.btn-17 :before,
+.btn-17:after,
+.btn-17:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+
+.btn-17 {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  appearance: button;
+  background-color: #415c07;
+  background-image: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  mask-image: radial-gradient(#000, #fff);
+  padding: 0.7rem 1.75rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 99rem;
+  border-width: 2px;
+  border-color: #eac308;
+  z-index: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-17,
+.btn-17 .text-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.btn-17 .text-container {
+  display: block;
+}
+
+.btn-17 .text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.btn-17:hover {
+  color: #00102e;
+}
+
+.btn-17:hover .text {
+  -webkit-animation: move-up-alternate 0.3s forwards;
+  animation: move-up-alternate 0.3s forwards;
+}
+
+@keyframes move-up-alternate {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(80%);
+  }
+  51% {
+    transform: translateY(-80%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.btn-17:after,
+.btn-17:before {
+  --skew: 0.2;
+  background: #eac308;
+  content: "";
+  display: block;
+  height: 102%;
+  left: calc(-50% - 50% * var(--skew));
+  pointer-events: none;
+  position: absolute;
+  top: -104%;
+  transform: skew(calc(150deg * var(--skew))) translateY(var(--progress, 0));
+  transition: transform 0.2s ease;
+  width: 100%;
+  z-index: -1;
+}
+
+.btn-17:after {
+  --progress: 0%;
+  left: calc(50% + 50% * var(--skew));
+  top: 102%;
+}
+
+.btn-17:hover:before {
+  --progress: 100%;
+}
+
+.btn-17:hover:after {
+  --progress: -102%;
+}
