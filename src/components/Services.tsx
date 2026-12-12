@@ -23,8 +23,8 @@ const SERVICE_ITEMS = [
     title: 'Septic Tank Pumping',
     description:
       'Regular pumping of your septic tank is essential to remove accumulated sludge and scum. We recommend scheduling this service every 2–3 years to prevent overflows and blockages.',
-    image: '/media/photo-2.jpg',
-    isLogo: false,
+    image: '/media/service-pumping.jpg',
+    imagePosition: 'object-center',
   },
   {
     id: 'tank-inspection',
@@ -32,8 +32,8 @@ const SERVICE_ITEMS = [
     title: 'Tank Inspection',
     description:
       'Our team conducts thorough inspections of your septic tank, chambers, and associated components to identify any issues early before they turn into costly repairs.',
-    image: '/media/photo-1.jpg',
-    isLogo: false,
+    image: '/media/service-inspection.jpg',
+    imagePosition: 'object-center',
   },
   {
     id: 'filter-jetting-cleaning',
@@ -41,8 +41,8 @@ const SERVICE_ITEMS = [
     title: 'Effluent Filter & Jetting Cleaning',
     description:
       'To maintain optimal system performance, we clean effluent filters, drainage lines, and pipelines using high-pressure water jetting so wastewater flows smoothly.',
-    image: '/media/photo-2.jpg',
-    isLogo: false,
+    image: '/media/service-jetting.jpg',
+    imagePosition: 'object-center',
   },
   {
     id: 'emergency-services',
@@ -50,8 +50,8 @@ const SERVICE_ITEMS = [
     title: 'Emergency Services',
     description:
       'If you encounter septic system emergencies such as backups, overflows, or foul odors, our vacuum tanker crew is ready to provide immediate assistance.',
-    image: '/logo.png',
-    isLogo: true,
+    image: '/media/service-emergency.jpg',
+    imagePosition: 'object-center',
   },
   {
     id: 'maintenance-plans',
@@ -59,8 +59,17 @@ const SERVICE_ITEMS = [
     title: 'Maintenance Plans',
     description:
       'We offer customized maintenance plans tailored to your septic tank or STP system needs, including scheduled vacuum pumping, inspections, and preventive cleaning.',
-    image: '/media/photo-1.jpg',
-    isLogo: false,
+    image: '/media/service-maintenance.jpg',
+    imagePosition: 'object-top',
+  },
+  {
+    id: 'septic-tank-cleaning-service',
+    num: '06',
+    title: 'Septic Tank Cleaning Service',
+    description:
+      'Complete septic tank cleaning, deep sludge extraction, and chamber washdown for homes, apartments, and commercial properties to keep your system hygienic and odor-free.',
+    image: '/media/service-septic-cleaning.jpg',
+    imagePosition: 'object-center',
   },
 ];
 
@@ -189,8 +198,7 @@ export default function Services() {
                     <img
                       src={service.image}
                       alt={service.title}
-                      className={`h-full w-full ${service.isLogo ? 'object-contain p-1' : 'scale-110 object-cover object-top'
-                        }`}
+                      className={`h-full w-full scale-110 object-cover ${service.imagePosition}`}
                     />
                   </div>
 

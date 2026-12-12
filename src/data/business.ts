@@ -129,11 +129,11 @@ export const SERVICES: ServiceItem[] = [
 
 export const MEDIA_ITEMS: MediaItem[] = [
   {
-    id: 'photo-3',
+    id: 'stp-crew',
     type: 'photo',
-    src: '/logo.png',
-    title: 'Padma Septic Tank Cleaners Official Emblem',
-    caption: 'Our fleet & service commitment: Septic Tank Cleaning, STP Cleaning, Sludge Removal & Pipeline Cleaning.',
+    src: '/media/gallery-stp-crew.jpg',
+    title: 'STP Crew & Valve Inspection',
+    caption: 'Trained technicians in safety helmets servicing commercial STP chambers and valves.',
     cropBottom: false,
   },
   {
@@ -151,12 +151,12 @@ export const MEDIA_ITEMS: MediaItem[] = [
     caption: 'Hygienic hose routing and sealed vacuum pumping in progress.',
   },
   {
-    id: 'photo-1',
+    id: 'safety-fleet',
     type: 'photo',
-    src: '/media/photo-1.jpg',
-    title: 'Deep Tank Sludge Inspection & Clearing',
-    caption: 'Hands-on inspection and manual agitation for complete sludge removal.',
-    cropBottom: true,
+    src: '/media/gallery-safety-fleet.jpg',
+    title: 'High-Visibility Safety Operations',
+    caption: 'PPE-equipped crew operating sealed vacuum tankers for clean site servicing.',
+    cropBottom: false,
   },
   {
     id: 'video-3',
@@ -166,12 +166,12 @@ export const MEDIA_ITEMS: MediaItem[] = [
     caption: 'Continuous vacuum extraction clearing heavy accumulated sediment.',
   },
   {
-    id: 'photo-2',
+    id: 'service-pumping',
     type: 'photo',
-    src: '/media/photo-2.jpg',
-    title: 'Heavy-Duty Vacuum Hose Extraction',
-    caption: 'Direct suction line operating inside a deep residential/commercial chamber.',
-    cropBottom: true,
+    src: '/media/service-pumping.jpg',
+    title: 'Heavy-Duty Vacuum Tanker Pumping',
+    caption: 'Direct suction line operating at residential and commercial sites across Hyderabad.',
+    cropBottom: false,
   },
   {
     id: 'video-4',

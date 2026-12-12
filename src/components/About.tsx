@@ -27,12 +27,26 @@ const WHY_CHOOSE_ITEMS = [
   },
 ];
 
+const SLIDE_PHOTOS = [
+  {
+    src: '/media/why-workers.jpg',
+    alt: 'Trained supervisor and uniformed technician inspecting chamber with safety gear',
+  },
+  {
+    src: '/media/why-eco.jpg',
+    alt: 'Uniformed operator in protective gear handling sealed vacuum suction line',
+  },
+  {
+    src: '/media/why-service.jpg',
+    alt: 'Field crew in safety helmets operating vacuum tanker hoses at manhole',
+  },
+];
+
 export default function About() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [frontPhoto, setFrontPhoto] = useState<0 | 1>(0);
-  const photoARef = useRef<HTMLDivElement | null>(null);
-  const photoBRef = useRef<HTMLDivElement | null>(null);
+  const [frontPhoto, setFrontPhoto] = useState(0);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -81,35 +95,24 @@ export default function About() {
     return () => ctx.revert();
   }, []);
 
-  // GSAP 3D card-swap animation when frontPhoto or activeIdx changes
+  // GSAP 3D card-swap animation across the 3 stacked photos
   useEffect(() => {
-    const cardA = photoARef.current;
-    const cardB = photoBRef.current;
-    if (!cardA || !cardB) return;
+    const total = SLIDE_PHOTOS.length;
+    const deckLayouts = [
+      { x: -18, y: -10, rotate: -2.5, scale: 1, zIndex: 30, opacity: 1 },
+      { x: 24, y: 16, rotate: 4, scale: 0.94, zIndex: 20, opacity: 0.88 },
+      { x: 48, y: 34, rotate: 8.5, scale: 0.88, zIndex: 10, opacity: 0.72 },
+    ];
 
-    const front = frontPhoto === 0 ? cardA : cardB;
-    const back = frontPhoto === 0 ? cardB : cardA;
-
-    gsap.to(front, {
-      x: -18,
-      y: -10,
-      rotate: -2.5,
-      scale: 1,
-      zIndex: 20,
-      opacity: 1,
-      duration: 0.65,
-      ease: 'power3.out',
-    });
-
-    gsap.to(back, {
-      x: 36,
-      y: 26,
-      rotate: 6,
-      scale: 0.91,
-      zIndex: 10,
-      opacity: 0.82,
-      duration: 0.65,
-      ease: 'power3.out',
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const pos = (idx - frontPhoto + total) % total;
+      const layout = deckLayouts[pos] ?? deckLayouts[deckLayouts.length - 1];
+      gsap.to(card, {
+        ...layout,
+        duration: 0.65,
+        ease: 'power3.out',
+      });
     });
   }, [frontPhoto]);
 
@@ -166,11 +169,11 @@ export default function About() {
                   type="button"
                   onMouseEnter={() => {
                     setActiveIdx(idx);
-                    setFrontPhoto((idx % 2) as 0 | 1);
+                    setFrontPhoto(idx % SLIDE_PHOTOS.length);
                   }}
                   onClick={() => {
                     setActiveIdx(idx);
-                    setFrontPhoto((idx % 2) as 0 | 1);
+                    setFrontPhoto(idx % SLIDE_PHOTOS.length);
                   }}
                   className={`why-card group relative flex w-full items-start gap-4 overflow-hidden rounded-xl border p-4 text-left transition-all duration-200 ${isActive
                     ? 'border-urban-olive bg-urban-navy text-white shadow-lg'
@@ -228,33 +231,30 @@ export default function About() {
           <div
             onMouseMove={handleDeckMove}
             onMouseLeave={handleDeckLeave}
-            onClick={() => setFrontPhoto((p) => (p === 0 ? 1 : 0))}
+            onClick={() => {
+              const next = (frontPhoto + 1) % SLIDE_PHOTOS.length;
+              setFrontPhoto(next);
+              setActiveIdx(next);
+            }}
             style={{ transformStyle: 'preserve-3d' }}
             className="relative mx-auto h-[380px] w-full max-w-[340px] cursor-pointer sm:h-[440px] sm:max-w-[380px]"
           >
-            <div
-              ref={photoARef}
-              className={`absolute inset-0 overflow-hidden rounded-2xl border-2 bg-urban-navy shadow-2xl transition-colors ${frontPhoto === 0 ? 'border-urban-yellow' : 'border-slate-200'
-                }`}
-            >
-              <img
-                src="/media/photo-1.jpg"
-                alt="Septic tank sludge inspection and clearing"
-                className="image h-full w-full scale-[1.08] object-cover object-top"
-              />
-            </div>
-
-            <div
-              ref={photoBRef}
-              className={`absolute inset-0 overflow-hidden rounded-2xl border-2 bg-urban-navy shadow-2xl transition-colors ${frontPhoto === 1 ? 'border-urban-yellow' : 'border-slate-200'
-                }`}
-            >
-              <img
-                src="/media/photo-2.jpg"
-                alt="Vacuum hose extraction in progress"
-                className="image h-full w-full scale-[1.08] object-cover object-top"
-              />
-            </div>
+            {SLIDE_PHOTOS.map((photo, idx) => (
+              <div
+                key={photo.src}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                className={`absolute inset-0 overflow-hidden rounded-2xl border-2 bg-urban-navy shadow-2xl transition-colors ${frontPhoto === idx ? 'border-urban-yellow' : 'border-slate-200'
+                  }`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="image h-full w-full scale-[1.06] object-cover object-top"
+                />
+              </div>
+            ))}
           </div>
           <p className="mt-8 text-center text-xs font-semibold uppercase tracking-wider text-urban-muted">
 

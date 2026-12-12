@@ -4,28 +4,76 @@ import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 const GALLERY_IMAGES = [
   {
-    src: '/media/photo-1.jpg',
-    title: 'Septic Tank Sludge Inspection',
-    caption: 'Checking and cleaning the septic tank completely.',
-    isLogo: false,
+    src: '/media/gallery-stp-crew.jpg',
+    title: 'STP Crew & Valve Inspection',
+    caption: 'Trained technicians in safety helmets servicing commercial STP chambers and valves.',
+    imagePosition: 'object-top',
   },
   {
-    src: '/media/photo-2.jpg',
-    title: 'Vacuum Hose Extraction',
-    caption: 'Strong suction pipe removing waste safely from the tank.',
-    isLogo: false,
+    src: '/media/gallery-safety-fleet.jpg',
+    title: 'High-Visibility Safety Operations',
+    caption: 'PPE-equipped crew operating sealed vacuum tankers for clean site servicing.',
+    imagePosition: 'object-center',
   },
   {
-    src: '/logo.png',
-    title: 'Padma Septic Tank Cleaners',
-    caption: 'Our logo — Septic tank, STP, sludge, and pipe cleaning.',
-    isLogo: true,
+    src: '/media/gallery-chamber-hose.jpg',
+    title: 'Building Chamber Suction',
+    caption: 'Technician in safety helmet routing vacuum suction hose into side chamber.',
+    imagePosition: 'object-top',
   },
   {
-    src: '/media/photo-3.jpg',
-    title: 'Fleet & Service Commitment',
-    caption: 'Fast, safe, and clean service for homes and buildings.',
-    isLogo: false,
+    src: '/media/gallery-commercial-tanker.jpg',
+    title: 'Commercial Facility Pumping',
+    caption: 'Vacuum tanker connected directly to a commercial building drainage line.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-long-hose.jpg',
+    title: 'Long-Reach Hose Deployment',
+    caption: 'Extended suction line reaching remote septic pits from our vacuum tanker.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-apartment-pit.jpg',
+    title: 'Apartment Site Desludging',
+    caption: 'Deep pit sludge extraction serving residential apartment complexes.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-crew-tanker.jpg',
+    title: 'Our Field Fleet & Crew',
+    caption: 'Dedicated Eicher vacuum tanker crew ready for rapid Hyderabad dispatch.',
+    imagePosition: 'object-top',
+  },
+  {
+    src: '/media/gallery-hose-coupling.jpg',
+    title: 'Sealed Hose Coupling',
+    caption: 'Heavy-duty suction hose setup for spill-free vacuum pumping.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-residential-lane.jpg',
+    title: 'Narrow Lane Access',
+    caption: 'Serving tight residential lanes with long-reach suction equipment.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-industrial-site.jpg',
+    title: 'Industrial & Warehouse Service',
+    caption: 'Vacuum suction tanker deployed at commercial and industrial premises.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-deep-tank.jpg',
+    title: 'Deep Rectangular Tank Cleaning',
+    caption: 'Thorough bottom sludge removal inside large underground septic tanks.',
+    imagePosition: 'object-center',
+  },
+  {
+    src: '/media/gallery-pipe-pit.jpg',
+    title: 'Multi-Line Chamber Maintenance',
+    caption: 'Clearing and inspecting multi-pipe drainage and sump chambers.',
+    imagePosition: 'object-center',
   },
 ];
 
@@ -57,7 +105,8 @@ export default function FlipGallery() {
         rotateY: offset * -24,
         rotateX: 0,
         zIndex: isCenter ? 30 : 20 - absOffset,
-        opacity: absOffset > 1 ? 0.35 : isCenter ? 1 : 0.78,
+        opacity: absOffset > 2 ? 0 : absOffset > 1 ? 0.35 : isCenter ? 1 : 0.78,
+        pointerEvents: absOffset > 2 ? 'none' : 'auto',
         transformPerspective: 1100,
         duration: 0.65,
         ease: 'power3.out',
@@ -122,8 +171,7 @@ export default function FlipGallery() {
                   <img
                     src={img.src}
                     alt={img.title}
-                    className={`h-full w-full ${img.isLogo ? 'object-contain p-4' : 'scale-105 object-cover object-top'
-                      }`}
+                    className={`h-full w-full scale-105 object-cover ${img.imagePosition}`}
                   />
                   {isCenter && (
                     <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-urban-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">

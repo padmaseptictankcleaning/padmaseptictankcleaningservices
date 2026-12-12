@@ -5,12 +5,12 @@ import { BUSINESS } from '../data/business';
 export default function Hero() {
   return (
     <section className="relative flex min-h-[calc(100vh-76px)] items-center overflow-hidden bg-urban-navy text-white">
-      {/* Background image photo-2.jpg with subtle dark overlay */}
+      {/* Background fleet photo with subtle dark overlay */}
       <img
-        src="/media/photo-2.jpg"
+        src="/media/hero-fleet.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-[50%_42%] opacity-70"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-70"
       />
       <div
         aria-hidden="true"

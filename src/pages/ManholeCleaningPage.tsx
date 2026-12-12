@@ -49,9 +49,9 @@ export default function ManholeCleaningPage() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-urban-navy shadow-sm">
               <img
-                src="/media/photo-2.jpg"
-                alt="Vacuum hose extraction inside deep chamber"
-                className="image aspect-[4/3] w-full scale-[1.08] object-cover object-top"
+                src="/media/manhole-cleaning.jpg"
+                alt="Manhole desilting and inspection chamber cleaning"
+                className="image aspect-[4/3] w-full scale-[1.04] object-cover object-center"
               />
               <div className="bg-white p-4">
                 <h3 className="font-display text-sm font-bold text-urban-navy">
