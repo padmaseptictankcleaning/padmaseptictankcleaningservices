@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://padmaseptictankcleaningservices-chi.vercel.app/sitemap.xml
+Sitemap: https://padmaseptictankcleaners.com/sitemap.xml
